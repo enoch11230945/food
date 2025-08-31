@@ -1,0 +1,98 @@
+[gd_scene load_steps=15 format=3 uid="uid://dvyxpnfiokwv5"]
+
+[ext_resource type="Script" uid="uid://cjl3rtaeeci3v" path="res://scenes/components/death_component.gd" id="1_c7fi2"]
+[ext_resource type="Texture2D" uid="uid://bjohhx1qcjyht" path="res://scenes/game_object/basic_enemy/basic_enemy.png" id="1_sx2wg"]
+[ext_resource type="PackedScene" uid="uid://deca17wlaexa8" path="res://scenes/components/random_audio_stream_player_2d_component.tscn" id="3_ce13o"]
+[ext_resource type="AudioStream" uid="uid://culfsm66srbgk" path="res://assets/audio/footstep_carpet_000.ogg" id="4_ksj5l"]
+[ext_resource type="AudioStream" uid="uid://dfbuq0hvdrmju" path="res://assets/audio/footstep_carpet_001.ogg" id="5_v1g12"]
+[ext_resource type="AudioStream" uid="uid://4dx3ph7sd4jd" path="res://assets/audio/footstep_carpet_002.ogg" id="6_rm5bp"]
+[ext_resource type="AudioStream" uid="uid://djbumikndggyp" path="res://assets/audio/footstep_carpet_003.ogg" id="7_wclbu"]
+[ext_resource type="AudioStream" uid="uid://dpnk6x0600fey" path="res://assets/audio/footstep_carpet_004.ogg" id="8_nah4r"]
+
+[sub_resource type="Animation" id="Animation_qjryt"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles2D:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_4gfl1"]
+resource_name = "default"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GPUParticles2D:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v1crv"]
+_data = {
+&"RESET": SubResource("Animation_qjryt"),
+&"default": SubResource("Animation_4gfl1")
+}
+
+[sub_resource type="Curve" id="Curve_ebub1"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.725622, 0.775283), -1.42684, -1.42684, 0, 0, Vector2(0.993862, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wphht"]
+curve = SubResource("Curve_ebub1")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qpann"]
+particle_flag_disable_z = true
+direction = Vector3(0, -1, 0)
+spread = 30.0
+initial_velocity_min = 100.0
+initial_velocity_max = 180.0
+angular_velocity_min = -500.0
+angular_velocity_max = 500.0
+gravity = Vector3(0, 400, 0)
+scale_curve = SubResource("CurveTexture_wphht")
+
+[node name="DeathComponent" type="Node2D"]
+script = ExtResource("1_c7fi2")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_v1crv")
+}
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 1
+process_material = SubResource("ParticleProcessMaterial_qpann")
+texture = ExtResource("1_sx2wg")
+lifetime = 0.75
+one_shot = true
+fixed_fps = 0
+interpolate = false
+
+[node name="HitRandomAudioStreamPlayer2D" parent="." instance=ExtResource("3_ce13o")]
+streams = Array[AudioStream]([ExtResource("4_ksj5l"), ExtResource("5_v1g12"), ExtResource("6_rm5bp"), ExtResource("7_wclbu"), ExtResource("8_nah4r")])

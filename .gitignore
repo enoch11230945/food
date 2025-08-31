@@ -1,0 +1,11 @@
+# Godot 4+ specific ignores
+.godot/
+
+# Mac specifics
+.DS_Store
+
+# Others
+*.drawio
+
+# Build folder
+build/*
